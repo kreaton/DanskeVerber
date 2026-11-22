@@ -70,6 +70,9 @@ What the source has, and what it lacks:
 - the *blive* passive (*bliver, blev, er blevet, var blevet, vil blive* + participle), for verbs that
   have a past s-passive in the source and don't take *være* alone, so that *gå, være, kunne* don't get
   one;
+- no past s-passive for the verbs that take only *være* (*gå, visne, eksplodere*). Wiktionary's
+  table template builds it for every verb, but *gikkes* or *visnedes* aren't used. The present stays
+  (*der gås*);
 - deponent verbs (*mødes, synes*), which have only s-forms and are shown as active, with no passive;
 - the regular/irregular marking, worked out per verb when it is first shown.
 

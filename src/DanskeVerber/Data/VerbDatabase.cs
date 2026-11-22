@@ -80,7 +80,7 @@ public sealed class VerbDatabase(HttpClient http)
         cmd.CommandText = """
             SELECT v.infinitive, f.tense_id
             FROM form f JOIN verb v ON v.id = f.verb_id
-            WHERE f.value = $v AND f.tense_id <> 1
+            WHERE f.value = $v AND f.tense_id <> 1 AND NOT (f.tense_id = 16 AND v.auxiliary = 'være')
             GROUP BY v.id, f.tense_id
             ORDER BY min(f.variant), length(v.infinitive), v.infinitive, f.tense_id
             LIMIT $limit
@@ -190,7 +190,14 @@ public sealed class VerbDatabase(HttpClient http)
         var irregularPrimary = 0;
         using (var cmd = Db.CreateCommand())
         {
-            cmd.CommandText = "SELECT tense_id, variant, value, note FROM form WHERE verb_id = $id ORDER BY tense_id, variant";
+            // Wiktionary's table template builds the past s-passive as past + s for every verb. For the verbs
+            // that take only være (gå, visne, eksplodere: intransitive verbs of motion or change) that gives forms
+            // nobody uses (gikkes, visnedes), so they are left out here and in FindForm. The present (der gås) stays.
+            cmd.CommandText = """
+                SELECT f.tense_id, f.variant, f.value, f.note FROM form f JOIN verb v ON v.id = f.verb_id
+                WHERE f.verb_id = $id AND NOT (f.tense_id = 16 AND v.auxiliary = 'være')
+                ORDER BY f.tense_id, f.variant
+                """;
             cmd.Parameters.AddWithValue("$id", id);
             using var r = cmd.ExecuteReader();
             while (r.Read())
