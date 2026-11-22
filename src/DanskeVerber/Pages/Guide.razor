@@ -1,0 +1,266 @@
+@page "/guide"
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@implements IDisposable
+
+<PageTitle>Danish tenses explained · DanskeVerber</PageTitle>
+
+<article class="guide">
+    <header class="guide-head">
+        <h1>Danish tenses explained</h1>
+        <p class="lede">
+            What each tense is for, how the regular forms are built, and a few examples.
+            Every table on a verb page links here.
+        </p>
+        <nav class="toc" aria-label="Contents">
+            <a href="guide#basics">The basics</a>
+            <a href="guide#grupper">The verb groups</a>
+            <a href="guide#aktiv">Active tenses</a>
+            <a href="guide#passiv">Passive</a>
+            <a href="guide#bydemaade">Imperative</a>
+            <a href="guide#infinitte-former">Infinitive and participles</a>
+        </nav>
+    </header>
+
+    <section id="basics" class="guide-section">
+        <h2>The basics</h2>
+        <dl class="facts">
+            <dt>One form for every person</dt>
+            <dd>
+                Danish verbs don't change for the person: <em lang="da">jeg spiser, du spiser, han spiser, vi spiser, I spiser,
+                de spiser</em>. Learn the infinitive, the present, the past and the past participle
+                (<em lang="da">spise, spiser, spiste, spist</em>) and you know the whole verb.
+            </dd>
+
+            <dt>Simple and compound tenses</dt>
+            <dd>
+                The present and the past are one word (<em lang="da">spiser, spiste</em>). The other tenses are built with an auxiliary:
+                <em lang="da">have</em> or <em lang="da">være</em> + past participle for the perfect tenses (<em lang="da">har spist,
+                er gået</em>), <em lang="da">vil</em> or <em lang="da">skal</em> + infinitive for the future, and <em lang="da">ville</em>
+                + infinitive for "would". The tables show the future with <em lang="da">vil</em>.
+            </dd>
+
+            <dt><span lang="da">Have</span> or <span lang="da">være</span>?</dt>
+            <dd>
+                Most verbs use <em lang="da">have</em>: <em lang="da">jeg har spist</em>. <em lang="da">Være</em> is used with verbs of movement
+                towards a goal and of change of state (<em lang="da">gå, komme, rejse, falde, blive, dø, vågne</em>) when the result is in focus:
+                <em lang="da">han er gået hjem</em> (he has gone home). When the activity itself is meant, the same verbs take <em lang="da">have</em>:
+                <em lang="da">han har gået en lang tur</em> (he has walked a long way). The tables show these verbs as <em lang="da">har/er gået</em>.
+            </dd>
+
+            <dt>What the red forms mean</dt>
+            <dd>
+                DanskeVerber builds the regular form for every slot from the verb's group and compares it with the real form. Forms that differ
+                are shown in <span class="irr">red</span>, so a strong verb shows exactly where it changes (<em lang="da">drikke → drak,
+                drukket</em>). Spelling rules such as the single consonant in <em lang="da">glem! glemte</em> don't count as irregular.
+            </dd>
+        </dl>
+    </section>
+
+    <section id="grupper" class="guide-section">
+        <h2>The verb groups <small>bøjningsgrupper</small></h2>
+        <p class="mood-intro">
+            The groups differ only in the past and the past participle. The present always adds <em lang="da">-r</em> to the infinitive
+            (except for the modal verbs and <em lang="da">være</em>), and the imperative is the infinitive without its final
+            <em lang="da">-e</em>.
+        </p>
+        <table class="endings">
+            <thead>
+                <tr><th></th><th>infinitive</th><th>present</th><th>past</th><th>past participle</th><th>imperative</th></tr>
+            </thead>
+            <tbody lang="da">
+                <tr><th scope="row" lang="en">group 1</th><td>elsk<b>e</b></td><td>elsk<b>er</b></td><td>elsk<b>ede</b></td><td>elsk<b>et</b></td><td>elsk</td></tr>
+                <tr><th scope="row" lang="en">group 2</th><td>spis<b>e</b></td><td>spis<b>er</b></td><td>spis<b>te</b></td><td>spis<b>t</b></td><td>spis</td></tr>
+                <tr><th scope="row" lang="en">short verbs</th><td>bo</td><td>bo<b>r</b></td><td>bo<b>ede</b></td><td>bo<b>et</b></td><td>bo</td></tr>
+                <tr><th scope="row" lang="en">strong</th><td>drikk<b>e</b></td><td>drikk<b>er</b></td><td><b>drak</b></td><td><b>drukket</b></td><td>drik</td></tr>
+                <tr><th scope="row" lang="en">irregular</th><td>lægg<b>e</b></td><td>lægg<b>er</b></td><td><b>lagde</b></td><td><b>lagt</b></td><td>læg</td></tr>
+            </tbody>
+        </table>
+        <dl class="facts">
+            <dt>Group 1: -ede, -et</dt>
+            <dd>The largest group, and the one every new verb joins (<em lang="da">google → googlede, googlet</em>).</dd>
+            <dt>Group 2: -te, -t</dt>
+            <dd>Many common verbs: <em lang="da">spise, købe, læse, glemme, høre, kende</em>. A double consonant becomes single:
+                <em lang="da">glemme → glemte, glemt</em>.</dd>
+            <dt>Strong verbs</dt>
+            <dd>The past has no ending and usually another vowel (<em lang="da">gå → gik, drikke → drak, skrive → skrev</em>); the past
+                participle often ends in <em lang="da">-et</em> with yet another vowel (<em lang="da">drukket, skrevet</em>).</dd>
+            <dt>Irregular verbs</dt>
+            <dd>A mix: a dental ending with a vowel change (<em lang="da">lægge → lagde, sælge → solgte, vide → vidste</em>), and the modal
+                verbs, whose present has no <em lang="da">-r</em> (<em lang="da">kan, skal, vil, må, bør, tør</em>).</dd>
+        </dl>
+        <p class="see">See it in: <a href="verb/elske" lang="da">elske</a>, <a href="verb/spise" lang="da">spise</a>, <a href="verb/drikke" lang="da">drikke</a>, <a href="verb/lægge" lang="da">lægge</a>, <a href="verb/kunne" lang="da">kunne</a></p>
+    </section>
+
+    <section id="aktiv" class="guide-section">
+        <h2>Active tenses <small>aktiv</small></h2>
+
+        @foreach (var t in Active)
+        {
+            <div id="@t.Id" class="tense-guide @(t.Compound ? "compound" : "")">
+                <h3><span lang="da">@t.Name</span> <small>@t.English</small></h3>
+                <p><strong>Used for:</strong> @((MarkupString)t.Usage)</p>
+                <p><strong>Formed:</strong> @((MarkupString)t.Formation)</p>
+                <ul class="examples">
+                    @foreach (var (da, en) in t.Examples)
+                    {
+                        <li><span lang="da">@da</span> <span class="en">@en</span></li>
+                    }
+                </ul>
+            </div>
+        }
+    </section>
+
+    <section id="passiv" class="guide-section">
+        <h2>Passive <small>passiv</small></h2>
+        <p class="mood-intro">Danish has two passives, and they are not quite interchangeable.</p>
+
+        <div id="s-passiv" class="tense-guide">
+            <h3><span lang="da">s-passiv</span> <small>s-passive</small></h3>
+            <p>
+                <strong>Used for:</strong> general statements, rules, instructions and repeated actions, especially in writing and after modal
+                verbs. It is common in the infinitive and the present; the past (<em lang="da">spistes</em>) is mostly written.
+            </p>
+            <p><strong>Formed:</strong> the infinitive, present or past + <em lang="da">-s</em>; the present drops its <em lang="da">-r</em>
+                (<em lang="da">spiser → spises</em>).</p>
+            <ul class="examples">
+                <li><span lang="da">Døren skal lukkes.</span> <span class="en">The door must be closed.</span></li>
+                <li><span lang="da">Her tales dansk.</span> <span class="en">Danish is spoken here.</span></li>
+            </ul>
+        </div>
+
+        <div id="blive-passiv" class="tense-guide compound">
+            <h3><span lang="da">blive-passiv</span> <small>blive passive</small></h3>
+            <p>
+                <strong>Used for:</strong> a single, specific event, and every passive in the perfect tenses. It is the usual passive in speech
+                for the past.
+            </p>
+            <p><strong>Formed:</strong> <em lang="da">blive</em> in the tense you need + past participle: <em lang="da">bliver spist, blev
+                spist, er blevet spist</em>.</p>
+            <ul class="examples">
+                <li><span lang="da">Kagen blev spist på fem minutter.</span> <span class="en">The cake was eaten in five minutes.</span></li>
+                <li><span lang="da">Huset er blevet solgt.</span> <span class="en">The house has been sold.</span></li>
+            </ul>
+        </div>
+
+        <div class="tense-guide">
+            <h3><span lang="da">deponente verber</span> <small>deponent verbs</small></h3>
+            <p>
+                A few verbs have only the s-forms but an active meaning: <em lang="da">mødes</em> (meet each other), <em lang="da">synes</em>
+                (think), <em lang="da">lykkes</em> (succeed), <em lang="da">længes</em> (long), <em lang="da">slås</em> (fight). They have no passive.
+            </p>
+            <p class="see">See it in: <a href="verb/mødes" lang="da">mødes</a>, <a href="verb/synes" lang="da">synes</a></p>
+        </div>
+    </section>
+
+    <section id="bydemaade" class="guide-section">
+        <h2>Imperative <small>bydemåde</small></h2>
+        <p>
+            <strong>Used for:</strong> commands, instructions and invitations, to one person or several. The same form for both, and for formal
+            and informal address. <em lang="da">Lige</em> or <em lang="da">bare</em> makes it friendlier, <em lang="da">ikke</em> after the verb
+            makes it negative (<em lang="da">Glem det ikke!</em>).
+        </p>
+        <p><strong>Formed:</strong> the infinitive without its final <em lang="da">-e</em>; a double consonant becomes single
+            (<em lang="da">spise → spis!</em>, <em lang="da">glemme → glem!</em>, <em lang="da">gå → gå!</em>).</p>
+        <ul class="examples">
+            <li><span lang="da">Kom ind!</span> <span class="en">Come in!</span></li>
+            <li><span lang="da">Luk lige døren.</span> <span class="en">Could you close the door?</span></li>
+        </ul>
+    </section>
+
+    <section id="infinitte-former" class="guide-section">
+        <h2>Infinitive and participles <small>infinitte former</small></h2>
+
+        <div id="navnemaade" class="tense-guide">
+            <h3><span lang="da">navnemåde</span> <small>infinitive</small></h3>
+            <p>
+                <strong>Used for:</strong> the dictionary form, with <em lang="da">at</em> (<em lang="da">at spise</em>), and without <em lang="da">at</em> after the modal verbs (<em lang="da">jeg kan spise</em>). The perfect infinitive
+                (<em lang="da">at have spist</em>) is a completed action.
+            </p>
+        </div>
+
+        <div id="nutids-tillaegsform" class="tense-guide">
+            <h3><span lang="da">nutids tillægsform</span> <small>present participle</small></h3>
+            <p>
+                <strong>Used for:</strong> mostly as an adjective or adverb: <em lang="da">et grædende barn</em> (a crying child),
+                <em lang="da">hun kom løbende</em> (she came running). Formed with <em lang="da">-ende</em>. Danish has no continuous tense:
+                "I am eating" is <em lang="da">jeg spiser</em> (or <em lang="da">jeg er ved at spise</em>).
+            </p>
+        </div>
+
+        <div id="datids-tillaegsform" class="tense-guide">
+            <h3><span lang="da">datids tillægsform</span> <small>past participle</small></h3>
+            <p>
+                <strong>Used for:</strong> the perfect tenses, the <em lang="da">blive</em> passive, and as an adjective, where it takes
+                <em lang="da">-e</em> in the plural and after <em lang="da">den/det/de</em> (<em lang="da">en stegt kylling, de stegte
+                kyllinger</em>).
+            </p>
+        </div>
+
+        <div id="verbalsubstantiv" class="tense-guide">
+            <h3><span lang="da">verbalsubstantiv</span> <small>verbal noun</small></h3>
+            <p>
+                <strong>Used for:</strong> the action as a noun, now mostly in fixed or literary uses (<em lang="da">elsken, gåen, tænken</em>).
+                Everyday Danish uses <em lang="da">at</em> + infinitive or a separate noun.
+            </p>
+        </div>
+    </section>
+</article>
+
+@code {
+    private sealed record GuideTense(string Id, string Name, string English, bool Compound, string Usage, string Formation, (string Da, string En)[] Examples);
+
+    private static readonly GuideTense[] Active =
+    [
+        new("nutid", "nutid", "present", false,
+            "what is happening now, habits and general truths, and very often the future (<em lang=\"da\">Jeg kommer i morgen</em>).",
+            "infinitive + <em lang=\"da\">-r</em>: <em lang=\"da\">spiser, bor, går</em>. The modal verbs have their own forms (<em lang=\"da\">kan, skal, vil, må</em>), and <em lang=\"da\">være</em> has <em lang=\"da\">er</em>.",
+            [("Jeg bor i Aarhus.", "I live in Aarhus."), ("Hun læser en bog.", "She is reading a book."), ("Vi tager toget i morgen.", "We're taking the train tomorrow.")]),
+        new("datid", "datid", "past", false,
+            "a finished event at a stated or understood time in the past: the everyday past tense of stories and of \"yesterday\".",
+            "group 1 <em lang=\"da\">-ede</em> (<em lang=\"da\">elskede</em>), group 2 <em lang=\"da\">-te</em> (<em lang=\"da\">spiste</em>), strong verbs change the vowel (<em lang=\"da\">gik, drak</em>).",
+            [("I går spiste vi fisk.", "Yesterday we ate fish."), ("Han boede i London i ti år.", "He lived in London for ten years.")]),
+        new("foernutid", "førnutid", "present perfect", true,
+            "the past seen from now, without a stated time: experiences, results, and something that started in the past and still goes on.",
+            "<em lang=\"da\">har</em> or <em lang=\"da\">er</em> + past participle.",
+            [("Jeg har aldrig været i Grønland.", "I have never been to Greenland."), ("Han er gået hjem.", "He has gone home."), ("Vi har boet her i fem år.", "We have lived here for five years.")]),
+        new("foerdatid", "førdatid", "past perfect", true,
+            "something that had already happened before another past event.",
+            "<em lang=\"da\">havde</em> or <em lang=\"da\">var</em> + past participle.",
+            [("Da vi kom, var toget kørt.", "When we arrived, the train had left."), ("Hun havde glemt sin nøgle.", "She had forgotten her key.")]),
+        new("fremtid", "fremtid", "future", true,
+            "the future when the present isn't enough: predictions (<em lang=\"da\">vil</em>), plans and obligations (<em lang=\"da\">skal</em>), and \"going to\" (<em lang=\"da\">kommer til at</em>).",
+            "<em lang=\"da\">vil</em> or <em lang=\"da\">skal</em> + infinitive.",
+            [("Det vil regne i morgen.", "It will rain tomorrow."), ("Jeg skal til tandlæge på fredag.", "I'm going to the dentist on Friday.")]),
+        new("foerfremtid", "førfremtid", "future perfect", true,
+            "something that will be finished by a moment in the future.",
+            "<em lang=\"da\">vil</em> + <em lang=\"da\">have</em>/<em lang=\"da\">være</em> + past participle.",
+            [("I morgen vil jeg have læst bogen.", "By tomorrow I'll have read the book.")]),
+        new("betinget", "betinget", "conditional", true,
+            "\"would\": wishes, polite requests, and the consequence in an unreal condition. The condition itself is in the past tense (<em lang=\"da\">hvis jeg havde tid</em>).",
+            "<em lang=\"da\">ville</em> + infinitive.",
+            [("Jeg ville gerne have en kop kaffe.", "I'd like a cup of coffee."), ("Hvis jeg havde tid, ville jeg rejse mere.", "If I had time, I would travel more.")]),
+        new("betinget-foernutid", "betinget førnutid", "conditional perfect", true,
+            "what would have happened, regrets and missed chances.",
+            "<em lang=\"da\">ville</em> + <em lang=\"da\">have</em>/<em lang=\"da\">være</em> + past participle.",
+            [("Hvis jeg havde vidst det, ville jeg være kommet.", "If I had known, I would have come.")]),
+    ];
+
+    // Blazor doesn't scroll to a #fragment when navigating, so do it on arrival and on in-page links.
+    protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await ScrollToFragment(Nav.Uri);
+    }
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e) => await ScrollToFragment(e.Location);
+
+    private async Task ScrollToFragment(string uri)
+    {
+        var fragment = new Uri(uri).Fragment.TrimStart('#');
+        if (fragment.Length > 0) await JS.InvokeVoidAsync("danskeverber.scrollToId", fragment);
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

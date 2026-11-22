@@ -1,0 +1,162 @@
+@page "/verb/{Infinitive}"
+@inject VerbDatabase Db
+
+<PageTitle>@(_verb?.Infinitive ?? Infinitive) · DanskeVerber</PageTitle>
+
+@if (_verb is null)
+{
+    <h1>@Infinitive</h1>
+    <p>No verb called <strong>@Infinitive</strong> in the dictionary.</p>
+    @if (_suggestions.Count > 0)
+    {
+        <p>Did you mean:</p>
+        <div class="chips">
+            @foreach (var s in _suggestions) { <a class="chip" href="verb/@s.Infinitive" lang="da">@s.Infinitive</a> }
+        </div>
+    }
+}
+else
+{
+    <article class="verb">
+        <header class="verb-head">
+            <div class="title-row">
+                <h1 lang="da">@_verb.Infinitive</h1>
+                @if (_ipa is not null) { <span class="ipa">@_ipa</span> }
+            </div>
+            <div class="badges">
+                @if (ClassLabel(_verb.ConjugationClass) is { } cls) { <span class="badge">@cls</span> }
+                @if (_verb.IsIrregular == true)
+                {
+                    <span class="badge irr">irregular · @_verb.IrregularForms forms</span>
+                }
+                else if (_verb.IsIrregular == false)
+                {
+                    <span class="badge reg">regular</span>
+                }
+                @if (_verb.Auxiliary is { } aux) { <span class="badge">aux: @aux.Replace("|", " / ")</span> }
+                @if (_verb.Deponent) { <span class="badge">deponent</span> }
+            </div>
+        </header>
+
+        @if (!_verb.HasConjugation)
+        {
+            <div class="notice">
+                The source has no conjugation table for this entry.
+                @if (_verb.LemmaInfinitive is { } lemma)
+                {
+                    <span>See <a href="verb/@lemma" lang="da">@lemma</a>.</span>
+                }
+            </div>
+        }
+
+        @if (_verb.LooksUnreliable)
+        {
+            <div class="notice warn">
+                Most of these forms don't follow the pattern of this verb's group, so the Wiktionary table they come from may
+                be wrong. Check another source.
+            </div>
+        }
+
+        @if (_verb.Definitions.Count > 0)
+        {
+            <ol class="definitions">
+                @foreach (var d in _showAllDefinitions ? _verb.Definitions : _verb.Definitions.Take(MaxDefinitions))
+                {
+                    <li>@(d.Length > 220 && !_showAllDefinitions ? d[..200].TrimEnd() + "…" : d)</li>
+                }
+            </ol>
+            @if (!_showAllDefinitions && (_verb.Definitions.Count > MaxDefinitions || _verb.Definitions.Any(d => d.Length > 220)))
+            {
+                <button class="link-button more" @onclick="() => _showAllDefinitions = true">
+                    Show all @_verb.Definitions.Count definitions
+                </button>
+            }
+        }
+
+        @if (_view is not null)
+        {
+            <div class="toolbar">
+                <label><input type="checkbox" @bind="_showCompound" /> Compound tenses</label>
+                <label><input type="checkbox" @bind="_showRare" /> Archaic &amp; rare variants</label>
+                <span class="legend"><span class="irr">irregular</span> = differs from the regular pattern</span>
+            </div>
+
+            <p class="aux-note">The same form for every person: <span lang="da">jeg, du, han, hun, vi, I, de @(_view.Sections[0].Rows.FirstOrDefault()?.Primary.FirstOrDefault()?.Text)</span>.</p>
+
+            @if (_view.AuxiliaryNote is not null && _showCompound)
+            {
+                <p class="aux-note">@_view.AuxiliaryNote</p>
+            }
+
+            <div class="cards tenses">
+                @foreach (var section in _view.Sections)
+                {
+                    var rows = section.Rows.Where(r => _showCompound || !r.Compound).ToList();
+                    if (rows.Count == 0) continue;
+                    <div class="card">
+                        <h3>
+                            <a href="guide#@section.Id" title="About the @section.Name.ToLowerInvariant()">@section.Name</a>
+                            <small>@section.English</small>
+                        </h3>
+                        <table>
+                            @foreach (var row in rows)
+                            {
+                                <tr class="@(row.Compound ? "compound" : "")">
+                                    <th scope="row"><a href="guide#@row.Id" lang="da" title="@row.English">@row.Name</a></th>
+                                    <td lang="da"><FormText Primary="row.Primary" Variants="row.Variants" ShowRare="_showRare" /></td>
+                                </tr>
+                            }
+                        </table>
+                        @if (section.Footnote is not null) { <p class="footnote">@section.Footnote</p> }
+                    </div>
+                }
+            </div>
+        }
+
+        @if (_verb.Etymology is not null || _verb.Url is not null)
+        {
+            <section class="extras">
+                @if (_verb.Etymology is not null)
+                {
+                    <h2>Etymology</h2>
+                    <p>@_verb.Etymology</p>
+                }
+                @if (_verb.Url is not null)
+                {
+                    <p class="source"><a href="@_verb.Url" target="_blank" rel="noopener">Wiktionary entry ↗</a></p>
+                }
+            </section>
+        }
+    </article>
+}
+
+@code {
+    [Parameter] public string Infinitive { get; set; } = "";
+
+    private VerbDetail? _verb;
+    private ConjugationView? _view;
+    private string? _ipa;
+    private List<VerbSummary> _suggestions = [];
+    private const int MaxDefinitions = 3;
+    private bool _showCompound = true, _showRare, _showAllDefinitions;
+
+    protected override void OnParametersSet()
+    {
+        _showAllDefinitions = false;
+        var key = Uri.UnescapeDataString(Infinitive).Trim();
+        _verb = Db.GetVerb(key) ?? Db.GetVerb(key.ToLowerInvariant());
+        _view = _verb is { HasConjugation: true } ? ConjugationBuilder.Build(_verb, Db.AuxiliaryForms()) : null;
+        _ipa = _verb?.Pronunciations.FirstOrDefault();
+        _suggestions = _verb is null && key.Length > 2 ? Db.SearchInfinitives(key[..^1].ToLowerInvariant(), 8) : [];
+    }
+
+    /// <summary>KaikkiVerbs' class, read from the past tense.</summary>
+    private static string? ClassLabel(string? cls) => cls switch
+    {
+        "ede" => "group 1 (-ede)",
+        "te" => "group 2 (-te)",
+        "strong" => "strong",
+        "irregular" => "irregular",
+        _ => null,
+    };
+}

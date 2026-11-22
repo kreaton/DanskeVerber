@@ -1,0 +1,51 @@
+﻿@page "/"
+@inject VerbDatabase Db
+@inject NavigationManager Nav
+
+<PageTitle>DanskeVerber · Danish verb conjugations</PageTitle>
+
+<section class="hero">
+    <h1>Danish verb conjugations</h1>
+    <p class="lede">
+        @Db.VerbCount.ToString("N0") verbs with every tense, active and passive, and irregular forms highlighted.
+        Search by infinitive, or by any form, like <em lang="da">gik</em>, <em lang="da">var</em> or <em lang="da">lagde</em>.
+    </p>
+    <SearchBox />
+    <div class="hero-links">
+        <button class="link-button" @onclick="Random">Random verb →</button>
+        <a href="guide">What do all the tenses mean? →</a>
+    </div>
+</section>
+
+<section class="quick">
+    <h2>Common verbs</h2>
+    <div class="chips" lang="da">
+        @foreach (var v in Common)
+        {
+            <a class="chip" href="verb/@v">@v</a>
+        }
+    </div>
+    <h2>One of each pattern</h2>
+    <div class="chips">
+        <a class="chip" href="verb/elske"><span lang="da">elske</span> <small>group 1, -ede</small></a>
+        <a class="chip" href="verb/spise"><span lang="da">spise</span> <small>group 2, -te</small></a>
+        <a class="chip" href="verb/bo"><span lang="da">bo</span> <small>short verb</small></a>
+        <a class="chip" href="verb/drikke"><span lang="da">drikke</span> <small>strong</small></a>
+        <a class="chip" href="verb/lægge"><span lang="da">lægge</span> <small>irregular</small></a>
+        <a class="chip" href="verb/kunne"><span lang="da">kunne</span> <small>modal</small></a>
+        <a class="chip" href="verb/mødes"><span lang="da">mødes</span> <small>deponent</small></a>
+    </div>
+</section>
+
+@code {
+    private static readonly string[] Common =
+    [
+        "være", "have", "blive", "kunne", "skulle", "ville", "gøre", "gå", "komme", "sige",
+        "se", "få", "give", "tage", "vide", "stå", "ligge", "sidde", "spise", "tale",
+    ];
+
+    private void Random()
+    {
+        if (Db.RandomInfinitive() is { } v) Nav.NavigateTo("verb/" + Uri.EscapeDataString(v));
+    }
+}

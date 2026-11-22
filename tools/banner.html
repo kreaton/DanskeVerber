@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  The README banner (images/banner.png), 1920x1200. The window shows the app's own markup (a snapshot of
+  /verb/drikke) styled by its own stylesheet.
+  Render it with:  powershell -File tools\make-banner.ps1
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DanskeVerber banner</title>
+<link rel="stylesheet" href="../src/DanskeVerber/wwwroot/css/app.css" />
+<style>
+    html, body { width: 1920px; height: 1200px; overflow: hidden; }
+    body {
+        margin: 0;
+        background:
+            radial-gradient(1000px 800px at 100% 100%, #2a7f8855, transparent 70%),
+            radial-gradient(1100px 700px at 10% 0%, #16454b, transparent 70%),
+            #0b2427;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 110px 0 100px;
+        box-sizing: border-box;
+        color: #f4f1e8;
+    }
+
+    .pitch { max-width: 720px; color: #f4f1e8; }
+    .pitch .brand { display: flex; align-items: center; gap: 30px; }
+    .pitch .brand img { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 16px 40px #0008; }
+    .pitch .brand h1 { margin: 0; font-family: var(--serif); font-size: 64px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+    .tagline { margin: 44px 0 0; font-size: 44px; line-height: 1.25; color: #f4f1e8; }
+    .tagline em { font-style: normal; color: #ff9b8f; }
+
+    .features { margin: 48px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+    .features li { position: relative; padding-left: 36px; font-size: 30px; color: #dcebec; }
+    .features li::before {
+        content: ""; position: absolute; left: 0; top: 14px;
+        width: 14px; height: 14px; border-radius: 4px; background: #7cc6cf;
+    }
+
+    .window {
+        flex: none;
+        width: 860px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--bg);
+        box-shadow: 0 40px 120px #000b, 0 0 0 1px #ffffff22;
+        transform: scale(1.12);
+        transform-origin: right center;
+    }
+    .chrome { height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #e9e5dd; }
+    .chrome i { width: 13px; height: 13px; border-radius: 50%; background: #cfc9bd; }
+    .chrome span { margin-left: 18px; flex: 1; height: 24px; border-radius: 12px; background: #f7f4ee; font: 13px var(--font); color: #8a8f8b; line-height: 24px; padding-left: 14px; }
+    .window { color: var(--text); }
+    .window .topbar { position: static; padding: .6rem 16px; }
+    .window .page { padding-top: .2rem; padding-bottom: 1.6rem; }
+    .window .definitions { white-space: pre-line; font-size: .92rem; }
+    .window .cards { grid-template-columns: repeat(2, 1fr); }
+    .window .card td { white-space: nowrap; }
+    .window .mood h2 { margin-top: 0; }
+</style>
+</head>
+<body>
+<section class="pitch">
+    <div class="brand">
+        <img src="../src/DanskeVerber/wwwroot/icons/icon-512.png" alt="" />
+        <h1>DanskeVerber</h1>
+    </div>
+    <p class="tagline">Every Danish verb, every tense,<br />with the <em>irregular forms in red</em>.</p>
+    <ul class="features">
+        <li>2,300 verbs from Wiktionary</li>
+        <li>Every tense, active and passive</li>
+        <li>Look up any form: <i>gik</i> finds <i>gå</i></li>
+        <li>A plain-English guide to every tense</li>
+        <li>Nothing to install: it runs in the browser</li>
+    </ul>
+</section>
+
+<div class="window">
+<div class="chrome"><i></i><i></i><i></i><span>kreaton.github.io/DanskeVerber/verb/drikke</span></div>
+<header class="topbar"><a class="brand" href=""><img src="../src/DanskeVerber/wwwroot/icons/icon-192.png" width="28" height="28" alt="">
+        <span>DanskeVerber</span></a>
+    <nav class="nav"><a href="" class="nav-link">Tenses</a></nav><div class="search compact"><input type="search" placeholder="Search verb…"></div></header>
+<main class="page"><article class="verb">
+<header class="verb-head"><div class="title-row"><h1 lang="da">drikke</h1><span class="ipa">[ˈd̥ʁɛɡ̊ə]</span></div><div class="badges"><span class="badge">strong</span><span class="badge irr">irregular · 2 forms</span><span class="badge">aux: have</span></div></header>
+<ol class="definitions"><li>to drink</li></ol>
+<p class="aux-note">The same form for every person: <span lang="da">jeg, du, han, hun, vi, I, de drikker</span>.</p>
+<div class="cards tenses">
+<div class="card"><h3><a href="">Aktiv</a> <small>active</small></h3><table><tr><th scope="row"><a href="">nutid</a></th><td lang="da"><span>drikker</span></td></tr><tr><th scope="row"><a href="">datid</a></th><td lang="da"><span class="irr">drak</span></td></tr><tr><th scope="row"><a href="">førnutid</a></th><td lang="da"><span>har </span><span class="irr">drukket</span></td></tr><tr><th scope="row"><a href="">førdatid</a></th><td lang="da"><span>havde </span><span class="irr">drukket</span></td></tr><tr><th scope="row"><a href="">fremtid</a></th><td lang="da"><span>vil drikke</span></td></tr><tr><th scope="row"><a href="">førfremtid</a></th><td lang="da"><span>vil have </span><span class="irr">drukket</span></td></tr><tr><th scope="row"><a href="">betinget</a></th><td lang="da"><span>ville drikke</span></td></tr><tr><th scope="row"><a href="">betinget førnutid</a></th><td lang="da"><span>ville have </span><span class="irr">drukket</span></td></tr></table></div>
+<div class="card"><h3><a href="">Passiv</a> <small>passive</small></h3><table><tr><th scope="row"><a href="">navnemåde (s-passiv)</a></th><td lang="da"><span>at drikkes</span></td></tr><tr><th scope="row"><a href="">nutid (s-passiv)</a></th><td lang="da"><span>drikkes</span></td></tr><tr><th scope="row"><a href="">nutid (blive-passiv)</a></th><td lang="da"><span>bliver </span><span class="irr">drukket</span></td></tr><tr><th scope="row"><a href="">datid (blive-passiv)</a></th><td lang="da"><span>blev </span><span class="irr">drukket</span></td></tr><tr><th scope="row"><a href="">førnutid</a></th><td lang="da"><span>er blevet </span><span class="irr">drukket</span></td></tr><tr><th scope="row"><a href="">fremtid</a></th><td lang="da"><span>vil blive </span><span class="irr">drukket</span></td></tr></table></div>
+<div class="card"><h3><a href="">Bydemåde</a> <small>imperative</small></h3><table><tr><th scope="row"><a href="">bydemåde</a></th><td lang="da"><span>drik</span></td></tr></table></div>
+<div class="card"><h3><a href="">Infinitte former</a> <small>infinitive and participles</small></h3><table><tr><th scope="row"><a href="">navnemåde</a></th><td lang="da"><span>at drikke</span></td></tr><tr><th scope="row"><a href="">nutids tillægsform</a></th><td lang="da"><span>drikkende</span></td></tr><tr><th scope="row"><a href="">datids tillægsform</a></th><td lang="da"><span class="irr">drukket</span></td></tr></table></div>
+</div>
+</article></main>
+</div>
+</body>
+</html>
