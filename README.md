@@ -9,7 +9,7 @@
 ![Installable web app](https://img.shields.io/badge/PWA-installable-lightgrey)
 [![GitHub stars](https://img.shields.io/github/stars/kreaton/DanskeVerber?style=flat&logo=github&color=yellow)](https://github.com/kreaton/DanskeVerber/stargazers)
 
-⭐ If DanskeVerber helps you with your Danish, [star it on GitHub](https://github.com/kreaton/DanskeVerber). It's free, it's made by one developer, and stars are how other people find it.
+⭐ If DanskeVerber helps you with your Danish, [star it on GitHub](https://github.com/kreaton/DanskeVerber). It's free, it's made by one developer, and stars are how other people find it. I'd also be grateful if you [buy me a coffee ☕](https://www.buymeacoffee.com/phejndorf) to show your appreciation.
 
 ![DanskeVerber: every Danish verb, every tense, with the irregular forms in red](images/banner.png)
 
